@@ -1,7 +1,7 @@
-#Note: Make sure to give execution permissions to the get_started.sh script by running the command:
-#chmod +x get_started.sh
-
 #!/bin/bash
+# Runs each onboarding step in order. Make executable first: chmod +x scripts/get_started.sh
+
+set -e
 
 echo "Starting Employee Onboarding Process..."
 
