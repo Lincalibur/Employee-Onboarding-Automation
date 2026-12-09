@@ -1,71 +1,49 @@
-# Employee-Onboarding-Automation
+# Employee Onboarding Automation
 
-Improve Employee Onboarding speed and costs.
+Automate the repetitive IT side of onboarding a new employee: creating accounts, installing the
+software their role needs, and assigning access rights. The aim is to replace a manual checklist
+with one repeatable, role-driven run.
 
-## Project Overview
+> **Status: early-stage scaffold (2024).** The repo contains the project structure and a runner that
+> calls each onboarding step in order. Each step is still a placeholder that prints a message. The
+> roadmap below is the planned work.
 
-The Employee Onboarding Automation project aims to streamline and automate various aspects of the onboarding process, including account creation, software installation, access rights, and progress tracking. This will reduce manual effort and improve efficiency in onboarding new employees.
+## How it's meant to work
 
-## Development Roadmap
+```
+new hire + role ──▶ account creation ──▶ software install ──▶ access rights ──▶ done
+                      (AD / Google)       (per-role list)      (role/department)
+```
 
-### 1. **Employee Onboarding Automation**
-#### **Step 1: Define Requirements**
-   - **Identify Common Onboarding Tasks**: List tasks for automation (e.g., account creation, software installation, access rights, document delivery).
-   - **User Roles**: Define user roles such as HR managers, IT admins, and new employees.
+| Step | Script | Planned behaviour |
+| --- | --- | --- |
+| 1 | `scripts/account_creation.py` | Create the user in Active Directory / Google Workspace |
+| 2 | `scripts/software_install.py` | Install the software defined for the user's role |
+| 3 | `scripts/access_rights.py` | Assign permissions based on role and department |
 
-#### **Step 2: Develop the Core Features**
-   - **Account Creation Script**: Automate account creation for platforms (e.g., Active Directory, Google Workspace).
-   - **Software Installation**: Create scripts for installing required software based on user roles.
-   - **Access Rights Assignment**: Implement logic for assigning permissions based on roles and departments.
+`scripts/get_started.sh` (Linux/macOS) and `scripts/get_started.bat` (Windows) run the three steps in order.
 
-#### **Step 3: Build the User Interface**
-   - **Dashboard for HR/IT**: Design a user-friendly interface for managing and monitoring onboarding tasks.
-   - **Progress Tracker**: Develop features to track and visualize the progress of each new employee’s onboarding.
+## Running it
 
-#### **Step 4: Integrate with Existing Systems**
-   - **HR System Integration**: Connect with HR systems (e.g., Workday, BambooHR) to pull employee data.
-   - **Communication Tools**: Integrate with communication platforms (e.g., Slack, Microsoft Teams) for sending onboarding materials and notifications.
+Requires Python 3.
 
-#### **Step 5: Testing and Iteration**
-   - **Internal Testing**: Conduct internal testing with a small team or organization to identify and fix bugs.
-   - **User Feedback**: Collect feedback from HR and IT professionals to refine and enhance the application.
+```bash
+git clone https://github.com/Lincalibur/Employee-Onboarding-Automation.git
+cd Employee-Onboarding-Automation
+./scripts/get_started.sh        # Windows: scripts\get_started.bat
+```
 
-#### **Step 6: Commercialization**
-   - **Pricing Model**: Decide on a pricing structure (e.g., per employee, monthly subscription, or one-time fee).
-   - **Marketing and Sales**: Develop marketing materials, create a website, and formulate sales strategies to attract potential clients.
+## Roadmap
 
-## Current Progress
-
-- **Scripts Implementation**: Initial scripts for employee onboarding automation have been implemented. This includes account creation, software installation, and access rights assignment.
-- **Frontend Development**: React-based UI is under development, focusing on a modern and interactive dashboard with Tailwind CSS for styling.
-- **Testing**: Ongoing testing of scripts and UI components to ensure functionality and fix any identified issues.
-
-## Getting Started
-
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/lincalibur/Employee-Onboarding-Automation.git
-   ```
-
-2. **Navigate to the Project Directory**
-   ```bash
-   cd Employee-Onboarding-Automation
-   ```
-
-3. **Install Dependencies**
-   ```bash
-   npm install
-   ```
-
-4. **Run the Application**
-   ```bash
-   npm start
-   ```
-
-## Contribution
-
-Feel free to submit issues and pull requests to help improve the project. For detailed contribution guidelines, please refer to [CONTRIBUTING.md](CONTRIBUTING.md).
+- [x] Project structure and step runner
+- [ ] Role definitions: role → software list and permissions (config-driven)
+- [ ] Account creation against Active Directory / Google Workspace APIs
+- [ ] Software installation per role (winget / package manager)
+- [ ] Access-rights assignment by role and department
+- [ ] Tests for each step
+- [ ] HR/IT dashboard showing each new hire's onboarding progress
+- [ ] Integrations: HR systems (BambooHR, Workday), notifications (Slack, Teams)
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE)
